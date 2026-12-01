@@ -19,15 +19,17 @@
 
 Summary:	A library for online banking functions and financial data import/export
 Name:		aqbanking
-Version:	6.3.0
-Release:	4
+Version:	6.9.2
+Release:	1
 License:	GPLv2+
 Group:		System/Libraries
 Url:		https://www.aquamaniac.de/sites/aqbanking/index.php
-Source0:	https://www.aquamaniac.de/rdm/attachments/download/372/aqbanking-%{version}.tar.gz
+Source0:	https://github.com/aqbanking/aqbanking/archive/%{version}/aqbanking-%{version}.tar.gz
+BuildRequires:	autoconf
+BuildRequires:	automake
 BuildRequires:	make
 BuildRequires:	slibtool
-BuildRequires:	pkgconfig(gwenhywfar) >= 5.5.1.1
+BuildRequires:	pkgconfig(gwenhywfar) >= 5.14.0
 BuildRequires:	libchipcard-devel >= 5.1.0
 BuildRequires:	libtool-devel
 BuildRequires:	pkgconfig(libofx)
@@ -150,10 +152,12 @@ This package contains aqbanking-config and header files for writing and
 compiling programs using Aqbanking.
 
 %prep
-%setup -q
+%autosetup -p1
+touch i18nsources ChangeLog
+autoreconf -fiv
 
 %build
-%configure
+%configure --disable-tutorials
 %make
 
 %install
@@ -180,16 +184,21 @@ rm -f %{buildroot}%{_libdir}/*/*/*/*/*.a
 %{_libdir}/%{name}/plugins/%{major}/imexporters/eri*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/openhbci*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/q43.*
+%{_libdir}/%{name}/plugins/%{major}/imexporters/qif*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/sepa*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/swift*
-%{_libdir}/%{name}/plugins/%{major}/imexporters/xml*
+%{_libdir}/%{name}/plugins/%{major}/imexporters/xml.xml
+%{_libdir}/%{name}/plugins/%{major}/imexporters/xmldb.xml
 %{_libdir}/%{name}/plugins/%{major}/imexporters/yellownet*
 %{_libdir}/%{name}/plugins/%{major}/providers/aqnone*
+%{_libdir}/%{name}/plugins/%{major}/providers/aqfints*
+%{_libdir}/%{name}/plugins/%{major}/providers/aqgivve*
 %{_libdir}/%{name}/plugins/%{major}/dbio/swift.so
 %{_libdir}/%{name}/plugins/%{major}/dbio/swift.xml
 %{_datadir}/%{name}
 
 %files ofx
+%{_bindir}/aqofxconnect-tool
 %{_libdir}/%{name}/plugins/%{major}/imexporters/ofx*
 %{_libdir}/%{name}/plugins/%{major}/providers/aqofxconnect*
 
