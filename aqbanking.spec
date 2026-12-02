@@ -20,10 +20,10 @@
 Summary:	A library for online banking functions and financial data import/export
 Name:		aqbanking
 Version:	6.9.2
-Release:	1
+Release:	2
 License:	GPLv2+
 Group:		System/Libraries
-Url:		https://www.aquamaniac.de/sites/aqbanking/index.php
+Url:		https://www.aquamaniac.de/rdm/
 Source0:	https://github.com/aqbanking/aqbanking/archive/%{version}/aqbanking-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
