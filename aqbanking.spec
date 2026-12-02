@@ -188,14 +188,12 @@ rm -f %{buildroot}%{_libdir}/*/*/*/*/*.a
 %{_libdir}/%{name}/plugins/%{major}/imexporters/eri*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/openhbci*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/q43.*
-%{_libdir}/%{name}/plugins/%{major}/imexporters/qif*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/sepa*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/swift*
 %{_libdir}/%{name}/plugins/%{major}/imexporters/xml.xml
 %{_libdir}/%{name}/plugins/%{major}/imexporters/xmldb.xml
 %{_libdir}/%{name}/plugins/%{major}/imexporters/yellownet*
 %{_libdir}/%{name}/plugins/%{major}/providers/aqnone*
-%{_libdir}/%{name}/plugins/%{major}/providers/aqfints*
 %{_libdir}/%{name}/plugins/%{major}/providers/aqgivve*
 %{_libdir}/%{name}/plugins/%{major}/dbio/swift.so
 %{_libdir}/%{name}/plugins/%{major}/dbio/swift.xml
