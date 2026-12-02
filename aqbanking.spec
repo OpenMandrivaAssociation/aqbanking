@@ -29,6 +29,7 @@ BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	make
 BuildRequires:	slibtool
+BuildRequires:	pkgconfig(sltdl)
 BuildRequires:	pkgconfig(gwenhywfar) >= 5.14.0
 BuildRequires:	libchipcard-devel >= 5.1.0
 BuildRequires:	libtool-devel
