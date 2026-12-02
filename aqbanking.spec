@@ -158,6 +158,9 @@ autoreconf -fiv
 
 %build
 %configure --disable-tutorials
+# The GitHub tag archive omits typemaker2 output that release tarballs ship.
+%{__make} typedefs
+%{__make} typefiles
 %make
 
 %install
